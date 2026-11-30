@@ -35,9 +35,7 @@ The visual direction is minimalist, warm and gently expressive. It uses editoria
 
 ## Running the planner
 
-The planner generator is a standalone HTML file. Once the HTML file is in this repository:
-
-1. Download the HTML file or open it locally in a modern browser.
+The planner generator is included in this repository as [`planner-generator.html`](planner-generator.html). Download it and open it locally in a modern browser:
 2. Choose A4 or US Letter.
 3. Adjust the seasonal page colours if desired.
 4. Select **Print / Save PDF**.
@@ -47,7 +45,7 @@ No server, database or build process is required.
 
 ## Project status
 
-This is an independent digital-product design project. The page layouts and browser-based generator are being refined before the exported PDF is treated as print-ready. Final A4 and US Letter exports still need a complete visual check for page breaks, spacing and print output.
+The repository now includes the standalone HTML generator and its 79-page planner layout. This is an independent digital-product design project. The page layouts and browser-based generator are being refined before the exported PDF is treated as print-ready. Final A4 and US Letter exports still need a complete visual check for page breaks, spacing and print output.
 
 ## Planned repository contents
 
