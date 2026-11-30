@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Weekly Block Planner 2027 | Design Studio</title>
+<style>
+:root{
+ --ink:#34332f;--muted:#77736d;--paper:#fbf9f5;--line:#ded9d0;
+ --sage:#6e8065;--rose:#ad737d;--ochre:#a47d3f;--blue:#71869b;
+ --serif:Georgia,"Times New Roman",serif;--sans:"Aptos","Segoe UI",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#e9e6e0;color:var(--ink);font-family:var(--sans)}
+header{background:#fff;padding:18px 26px;border-bottom:1px solid #ddd;position:sticky;top:0;z-index:5}
+header h1{font:26px var(--serif);margin:0 0 4px;color:#393a35}
+header p{font-size:13px;color:#777;margin:0}
+.toolbar{background:#fff;padding:13px 26px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;border-bottom:1px solid #ddd}
+.toolbar label{font-size:12px;font-weight:650;color:#555;display:flex;align-items:center;gap:7px}
+.toolbar select,.toolbar input{padding:8px;border:1px solid #cfcac1;border-radius:8px;background:#fff;color:#444}
+.toolbar input[type=color]{width:38px;height:30px;padding:2px}
+.toolbar button{border:0;border-radius:20px;background:#596c53;color:#fff;padding:10px 17px;font-weight:650;cursor:pointer}
+.toolbar button.secondary{background:#4b4b48}
+.note{padding:9px 26px;color:#69655f;font-size:12px;background:#f7f5f0}
+#pages{padding:22px;display:flex;flex-direction:column;gap:22px;align-items:center}
+.page{
+ width:210mm;min-height:297mm;padding:17mm 18mm 16mm;background:var(--pagepaper,#f4f0e8);
+ box-shadow:0 4px 18px #00000018;position:relative;display:flex;flex-direction:column;
+ overflow:hidden;color:var(--ink);isolation:isolate;--accent:var(--sage);--wash:#e8eee4;
+}
+.page.letter{width:215.9mm;min-height:279.4mm}
+.page:before{content:"";position:absolute;inset:7mm;border:1px solid color-mix(in srgb,var(--accent) 24%,transparent);pointer-events:none;z-index:-1}
+.page:after{content:"";position:absolute;width:68mm;height:68mm;right:-28mm;top:-29mm;border-radius:50%;background:color-mix(in srgb,var(--accent) 9%,transparent);z-index:-1}
+.page h1,.page h2,.page h3,.page p{margin-top:0}
+.page h2{font:27px var(--serif);line-height:1.12;letter-spacing:-.35px;color:var(--accent);margin:0 0 5px}
+.page h3{font-size:10px;letter-spacing:1.35px;text-transform:uppercase;color:var(--accent);margin:15px 0 7px}
+.subtitle{font:italic 12px var(--serif);color:#77716a;margin:0 0 14px}
+.small{font-size:9px;line-height:1.5;color:#77736d}
+.kicker{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);font-weight:700}
+.pill{display:inline-block;border-radius:30px;padding:5px 10px;background:var(--wash);color:var(--accent);font-size:8px;letter-spacing:1.1px;font-weight:700}
+.rule{border-bottom:1px solid var(--line);height:25px}
+.write{height:24px;border-bottom:1px solid #d9d3c9}
+.write.tall{height:38px}
+.write.short{height:17px}
+.lines{display:grid;gap:0}
+.card{background:#fbf9f5;border:1px solid color-mix(in srgb,var(--accent) 22%,#e3ded5);border-radius:10px;padding:11px 12px}
+.card.tint{background:color-mix(in srgb,var(--wash) 54%,#fbf9f5)}
+.card h3{margin:0 0 7px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.footer{margin-top:auto;padding-top:9px;border-top:1px solid color-mix(in srgb,var(--accent) 25%,#ddd7ce);font-size:8px;letter-spacing:.8px;color:#8a857d;display:flex;justify-content:space-between}
+.footer .brand{font-weight:700;letter-spacing:1.1px}
+.cover{min-height:246mm;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative;padding:18mm 10mm}
+.cover .cover-art{width:100%;max-width:125mm;height:62mm;margin:0 auto 15mm;color:var(--accent)}
+.cover .cover-art svg{width:100%;height:100%}
+.cover .cover-title{font:43px/1.06 var(--serif);letter-spacing:-1px;color:#3d4039;margin:13px 0 9px}
+.cover .year{font:62px/1 var(--serif);color:var(--accent);letter-spacing:5px;margin:8px 0 15px}
+.cover .tagline{font:italic 16px var(--serif);color:var(--accent);margin:5px 0 8px}
+.cover .desc{font-size:10px;letter-spacing:.3px;color:#777;max-width:85mm;line-height:1.7}
+.cover .ornament{width:30mm;border-top:1px solid var(--accent);margin:14px auto}
+.corner-note{position:absolute;bottom:24mm;font-size:8px;letter-spacing:2px;color:#89847a;text-transform:uppercase}
+.botanical{color:var(--accent);opacity:.8}
+.divider-page{justify-content:center;text-align:center;align-items:center}
+.divider-page .quarter-no{font:italic 16px var(--serif);color:var(--accent);margin:12px 0}
+.divider-page .divider-title{font:46px/1.05 var(--serif);color:#393b35;margin:0 0 10px}
+.divider-page .divider-art{width:115mm;height:80mm;margin:12mm auto 8mm}
+.divider-page .divider-art svg{width:100%;height:100%}
+.divider-page .quote{font:italic 16px var(--serif);color:var(--accent);max-width:110mm;line-height:1.5}
+.month-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.month-tile{background:#fbf9f5;border:1px solid #e2ddd4;border-radius:9px;padding:8px;min-height:28mm}
+.month-tile strong{font:14px var(--serif);color:var(--accent)}
+.month-tile .write{height:15px}
+.month-banner{border-radius:12px;padding:13px 15px;background:var(--wash);margin:10px 0 12px}
+.month-banner .month-name{font:31px var(--serif);color:var(--accent)}
+.month-banner p{font-size:10px;color:#6d6962;margin:3px 0 0}
+.week-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}
+.week-date{font:italic 11px var(--serif);color:#777}
+.week-highlight{display:grid;grid-template-columns:1.1fr .9fr;gap:10px;margin:8px 0}
+.week-highlight .focus{min-height:32mm}
+.week-highlight .focus .write{height:22px}
+.week-highlight .done{min-height:32mm}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.day{background:#fbf9f5;border:1px solid #e1dcd3;border-radius:7px;min-height:44mm;overflow:hidden}
+.day strong{display:block;text-align:center;font-size:8px;letter-spacing:.7px;padding:6px 2px;background:var(--wash);color:var(--accent)}
+.day .write{margin:0 5px;height:21px}
+.focus-agenda{display:grid;grid-template-columns:22mm 1fr;gap:4px 7px;font-size:8px}
+.focus-agenda div:nth-child(odd){color:var(--accent);font-weight:700;padding:5px 0;border-bottom:1px solid #e3ded5}
+.focus-agenda div:nth-child(even){height:22px;border-bottom:1px solid #d9d3c9}
+.reflection{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.reflection .prompt{background:#fbf9f5;border:1px solid #e3ded5;border-radius:8px;padding:8px}
+.prompt .prompt-title{font-size:9px;color:var(--accent);font-weight:700;margin-bottom:5px}
+.check{font-size:9px;color:#68645e;margin:5px 0}
+.check:before{content:"♡";font-size:12px;color:var(--accent);margin-right:6px}
+.reset-box{min-height:25mm}
+.month-tracker{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tracker-month{border:1px solid #e1dcd3;background:#fbf9f5;border-radius:8px;padding:8px;min-height:31mm}
+.tracker-month strong{font:13px var(--serif);color:var(--accent)}
+.tracker-month .write{height:15px}
+.back-cover{justify-content:center;align-items:center;text-align:center}
+.back-cover .back-title{font:37px var(--serif);color:var(--accent);margin:20px 0 8px}
+.back-cover .back-note{font:italic 15px var(--serif);color:#777}
+@media print{
+ body{background:#fff}header,.toolbar,.note{display:none!important}
+ #pages{padding:0;gap:0}
+ .page{box-shadow:none;margin:0;width:210mm;min-height:297mm;padding:17mm 18mm 16mm;break-after:page;page-break-after:always}
+ .page.letter{width:215.9mm;min-height:279.4mm;padding:15mm 16mm}
+ .page:last-child{break-after:auto;page-break-after:auto}
+ @page{margin:0}
+}
+@media(max-width:800px){#pages{align-items:flex-start;overflow:auto}.page{transform-origin:top left}}
+</style>
+</head>
+<body>
+<header><h1>The Weekly Block Planner 2027</h1><p>A softer, more considered planning experience. Choose A4 or US Letter, adjust the seasonal paper colours, then save as PDF.</p></header>
+<div class="toolbar">
+<label>Paper size <select id="paper"><option value="a4">A4</option><option value="letter">US Letter</option></select></label>
+<label>Q1 · Sage <input type="color" id="q1" value="#E3E9D8"></label>
+<label>Q2 · Rose <input type="color" id="q2" value="#EEDDE0"></label>
+<label>Q3 · Ochre <input type="color" id="q3" value="#EAE1CE"></label>
+<label>Q4 · Blue <input type="color" id="q4" value="#DCE4EC"></label>
+<button id="refresh">Refresh preview</button><button class="secondary" onclick="window.print()">Print / Save PDF</button>
+</div>
+<div class="note">The planner now includes 78 pages: annual setup, four seasonal chapter pages, monthly intention pages, 52 weekly plans, quarterly reviews and year-end reflection. In Print, choose Save as PDF, portrait, scale 100%, and turn off browser headers and footers.</div>
+<div id="pages"></div>
+<script>
+const months=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const themes={
+ 1:{name:'Fresh Beginnings',accent:'#6e8065',wash:'#edf0e7',quote:'Begin gently. Small steps still move you forward.',tag:'ROOT · RESET · BEGIN',motif:'sprig'},
+ 2:{name:'Growing Momentum',accent:'#ad737d',wash:'#f4e9e9',quote:'Let progress be something you can feel, not something you have to prove.',tag:'GROW · MAKE SPACE · BLOOM',motif:'bloom'},
+ 3:{name:'Steady Progress',accent:'#a47d3f',wash:'#f1eadb',quote:'Keep showing up for the things that matter to you.',tag:'FOCUS · FLOW · FOLLOW THROUGH',motif:'sun'},
+ 4:{name:'Reflection & Renewal',accent:'#71869b',wash:'#e9eef2',quote:'Notice how far you have come. Make room for what comes next.',tag:'NOTICE · RELEASE · RENEW',motif:'branch'}
+};
+const quarterForMonth=m=>Math.floor((m-1)/3)+1;
+const qColours=()=>({1:document.getElementById('q1').value,2:document.getElementById('q2').value,3:document.getElementById('q3').value,4:document.getElementById('q4').value});
+function art(q,variant='sprig'){
+ const col=themes[q].accent;
+ if(variant==='bloom') return `<svg viewBox="0 0 520 300" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g stroke="${col}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M258 282C254 220 267 160 260 92"/><path d="M260 188C206 178 177 143 158 100"/><path d="M262 218C319 196 347 154 364 111"/><path d="M260 145C224 125 218 94 220 65"/><path d="M263 162C302 142 316 109 313 76"/><ellipse cx="191" cy="144" rx="14" ry="36" transform="rotate(-42 191 144)"/><ellipse cx="334" cy="161" rx="14" ry="36" transform="rotate(42 334 161)"/><ellipse cx="220" cy="94" rx="12" ry="29" transform="rotate(-8 220 94)"/><ellipse cx="313" cy="105" rx="12" ry="29" transform="rotate(18 313 105)"/><circle cx="260" cy="60" r="13"/><path d="M260 31C248 17 235 28 244 42M260 31C272 17 285 28 276 42M289 60C302 48 312 61 297 68M231 60C218 48 208 61 223 68M260 89C248 102 235 91 244 78M260 89C272 102 285 91 276 78"/></g></svg>`;
+ if(variant==='sun') return `<svg viewBox="0 0 520 300" fill="none" xmlns="http://www.w3.org/2000/svg"><g stroke="${col}" stroke-width="2" stroke-linecap="round"><circle cx="260" cy="142" r="57"/><circle cx="260" cy="142" r="72" stroke-dasharray="2 9"/><path d="M260 40V19M260 265v-21M158 142h-22M384 142h-22M188 70l-15-15M347 229l-15-15M332 70l15-15M173 229l15-15"/><path d="M218 158c15-12 28-12 42 0s27 12 42 0M220 178c25 14 55 14 80 0"/></g></svg>`;
+ return `<svg viewBox="0 0 520 300" fill="none" xmlns="http://www.w3.org/2000/svg"><g stroke="${col}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M255 286C255 225 270 160 257 33"/><path d="M257 211C202 195 163 159 135 111"/><path d="M260 236C319 214 355 171 386 126"/><path d="M258 165C216 145 202 110 198 75"/><path d="M261 184C307 164 324 126 324 91"/><path d="M166 156C127 145 116 111 135 111C164 110 179 132 166 156Z"/><path d="M208 121C174 105 171 73 198 75C221 78 230 103 208 121Z"/><path d="M301 157C337 145 353 111 324 91C300 89 284 128 301 157Z"/><path d="M345 190C382 180 402 150 386 126C360 130 336 158 345 190Z"/><path d="M258 88C233 76 232 47 257 33C281 47 282 76 258 88Z"/><path d="M256 286c-12-12-19-22-22-34M256 286c12-12 19-22 22-34"/></g></svg>`;
+}
+function page(title,sub,q,body,cls=''){
+ const t=themes[q]||themes[1], paper=qColours()[q]||'#f4f0e8';
+ return `<section class="page ${document.getElementById('paper').value==='letter'?'letter':''} ${cls}" style="--pagepaper:${paper};--accent:${t.accent};--wash:${t.wash}">
+ <h2>${title}</h2>${sub?`<p class="subtitle">${sub}</p>`:''}${body}
+ <div class="footer"><span class="brand">THE WEEKLY BLOCK PLANNER · 2027</span><span>${q?'Q'+q:''}</span></div></section>`;
+}
+function lines(n=3,cls=''){return `<div class="lines ${cls}">${Array.from({length:n},()=>'<div class="write"></div>').join('')}</div>`}
+function divider(q){
+ const t=themes[q];
+ return page('', '', q, `<div class="divider-page">
+ <div class="kicker">${t.tag}</div><div class="quarter-no">Chapter ${String(q).padStart(2,'0')} · ${['January – March','April – June','July – September','October – December'][q-1]}</div>
+ <div class="divider-art">${art(q,q===2?'bloom':q===3?'sun':'sprig')}</div>
+ <h2 class="divider-title">${t.name}</h2><div class="ornament"></div>
+ <p class="quote">${t.quote}</p><span class="pill">A NEW SEASON TO MAKE ROOM FOR WHAT MATTERS</span>
+ </div>`);
+}
+function monthly(m){
+ const q=quarterForMonth(m), t=themes[q], name=months[m-1];
+ return page(`${name} intentions`, 'A little space to decide what deserves your attention.',q,
+ `<div class="month-banner"><div class="kicker">MONTH ${String(m).padStart(2,'0')} · ${t.name}</div><div class="month-name">${name}</div><p>Choose a direction. Leave room for real life.</p></div>
+ <div class="grid2">
+ <div class="card"><h3>My focus this month</h3>${lines(3)}</div>
+ <div class="card"><h3>How I want to feel</h3>${lines(3)}</div>
+ <div class="card"><h3>One thing to make time for</h3>${lines(3)}</div>
+ <div class="card"><h3>Something I can simplify</h3>${lines(3)}</div></div>
+ <h3>Dates and moments to remember</h3><div class="month-grid">${['Week 1','Week 2','Week 3','Week 4','Week 5','Notes'].map(x=>`<div class="month-tile"><strong>${x}</strong>${lines(2)}</div>`).join('')}</div>
+ <div class="card tint" style="margin-top:10px"><h3>A kind reminder to myself</h3>${lines(2)}</div>`);
+}
+function weekly(w){
+ const start=new Date(2027,0,4);const d=new Date(start);d.setDate(d.getDate()+(w-1)*7);
+ const end=new Date(d);end.setDate(end.getDate()+6);const q=quarterForMonth(d.getMonth()+1);
+ const fmt=x=>x.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+ const days=['MON','TUE','WED','THU','FRI','SAT','SUN'];
+ const body=`<div class="week-head"><span class="pill">WEEK ${String(w).padStart(2,'0')} · ${themes[q].name.toUpperCase()}</span><span class="week-date">${fmt(d)} – ${fmt(end)}, 2027</span></div>
+ <div class="week-highlight">
+ <div class="card tint focus"><div class="kicker">MY ONE THING</div><p class="small">The meaningful thing I want to move forward this week…</p>${lines(2)}<p class="small" style="margin:7px 0 2px">Done will look like…</p>${lines(2)}</div>
+ <div class="card done"><div class="kicker">A LITTLE SPACE FOR ME</div><p class="small">A reminder, intention or something I don't want to forget.</p>${lines(4)}</div>
+ </div>
+ <h3>Block my week</h3><div class="days">${days.map(x=>`<div class="day"><strong>${x}</strong>${lines(3)}</div>`).join('')}</div>
+ <div class="grid2" style="margin-top:12px">
+ <div class="card"><h3>45-minute focus block</h3><div class="focus-agenda">${['0–5 min · Settle in','5–15 min · Start','15–30 min · Focus','30–45 min · Finish'].map(x=>`<div>${x}</div><div></div>`).join('')}</div></div>
+ <div class="card"><h3>Weekly close</h3><div class="check">What went well?</div>${lines(1)}<div class="check">What needs attention?</div>${lines(1)}<div class="check">What can I let go?</div>${lines(1)}</div>
+ </div>
+ <div class="card tint" style="margin-top:10px"><div class="kicker">NEXT WEEK'S BLOCK</div>${lines(1)}</div>`;
+ return page(`Week ${w}`, `${fmt(d)} – ${fmt(end)}, 2027`,q,body);
+}
+function quarterly(q){
+ const t=themes[q], first=months[(q-1)*3],last=months[q*3-1];
+ return page(`${t.name} · review & reset`,`${first} – ${last} · Notice what worked, then choose what comes next.`,q,
+ `<div class="grid2">
+ <div class="card reset-box"><h3>What am I proud of?</h3>${lines(4)}</div>
+ <div class="card reset-box"><h3>What felt harder than expected?</h3>${lines(4)}</div>
+ <div class="card reset-box"><h3>What helped me make progress?</h3>${lines(4)}</div>
+ <div class="card reset-box"><h3>What can I release or change?</h3>${lines(4)}</div>
+ </div>
+ <h3>My next-quarter one thing</h3><div class="card tint">${lines(3)}<p class="small">A first step I can take:</p>${lines(1)}</div>
+ <h3>Keep close</h3><div class="grid2"><div class="card"><h3>Dates to remember</h3>${lines(3)}</div><div class="card"><h3>People or support I can lean on</h3>${lines(3)}</div></div>
+ <div class="check">I made room for rest and recovery</div><div class="check">I adjusted when life changed</div><div class="check">I noticed progress, even when it was small</div>`);
+}
+function make(){
+ let out=[];
+ out.push(page('', '',1,`<div class="cover">
+ <div class="kicker">A YEAR OF INTENTION · 2027</div>
+ <div class="cover-art">${art(1,'sprig')}</div>
+ <div class="cover-title">THE WEEKLY<br>BLOCK PLANNER</div><div class="year">2027</div>
+ <div class="ornament"></div><p class="tagline">Make room for what matters.</p>
+ <p class="desc">A thoughtful little system for choosing what matters, making time for it, and finding your rhythm one week at a time.</p>
+ <span class="corner-note">PLAN WITH PURPOSE · LIVE WITH ROOM</span></div>`,'cover'));
+ out.push(page('A gentler way to plan','A simple rhythm for a full and meaningful year.',1,
+ `<div class="card tint"><div class="kicker">THE WEEKLY ONE THING</div><p style="font:italic 17px var(--serif);color:var(--accent);margin:7px 0">You don't need to do everything. You need to make room for what matters.</p></div>
+ <h3>01 · Choose one meaningful priority</h3><p class="small">Decide what deserves your attention this week. Keep it realistic and specific.</p>
+ <h3>02 · Give it a place in your week</h3><p class="small">Use the weekly blocks to make time. A block is a helpful commitment, not a test of productivity.</p>
+ <h3>03 · Decide what “done” looks like</h3><p class="small">Name a small, clear outcome so you know what you're moving towards.</p>
+ <h3>04 · Close the week with kindness</h3><p class="small">Notice what worked, what changed, and what you can let go. Adjust without starting over.</p>
+ <div class="card" style="margin-top:12px"><h3>Make this planner yours</h3><p class="small">Write in it, change your plans, skip a week when you need to. This is a tool to support your life, not another thing to keep up with.</p></div>`));
+ out.push(page('My 2027 starting point','A few things I want to keep close as the year unfolds.',1,
+ `<div class="card"><h3>What matters most to me this year?</h3>${lines(5)}</div>
+ <div class="grid2" style="margin-top:10px"><div class="card"><h3>What I want more of</h3>${lines(4)}</div><div class="card"><h3>What I want less of</h3>${lines(4)}</div></div>
+ <div class="card" style="margin-top:10px"><h3>My boundaries, reminders and support</h3>${lines(5)}</div>`));
+ out.push(page('2027 · the year at a glance','A place to collect the dates, plans and moments you want to remember.',1,
+ `<div class="month-grid">${months.map((m,i)=>`<div class="month-tile"><strong>${m}</strong><div class="small">Q${quarterForMonth(i+1)}</div>${lines(2)}</div>`).join('')}</div>
+ <h3>Important dates and milestones</h3>${lines(5)}
+ <div class="card tint" style="margin-top:8px"><h3>My word or feeling for 2027</h3>${lines(2)}</div>`));
+ for(let q=1;q<=4;q++){
+   out.push(divider(q));
+   for(let m=(q-1)*3+1;m<=q*3;m++) out.push(monthly(m));
+   const firstWeek=(q-1)*13+1;
+   for(let w=firstWeek;w<firstWeek+13;w++) out.push(weekly(w));
+   out.push(quarterly(q));
+ }
+ out.push(page('A year in small moments','A simple check-in across the months. What patterns do you notice?',4,
+ `<div class="month-grid">${months.map((m,i)=>`<div class="month-tile"><strong>${m}</strong><p class="small">Energy / focus</p>${lines(1)}<p class="small">A moment I want to remember</p>${lines(2)}</div>`).join('')}</div>
+ <h3>Patterns I notice</h3>${lines(4)}
+ <div class="card tint" style="margin-top:8px"><h3>Something I want to carry forward</h3>${lines(2)}</div>`));
+ out.push(page('A note to the next version of me','Celebrate what happened, not just what you completed.',4,
+ `<div class="card"><h3>What I followed through on</h3>${lines(4)}</div>
+ <div class="grid2" style="margin-top:9px"><div class="card"><h3>What changed along the way</h3>${lines(4)}</div><div class="card"><h3>What I learned about myself</h3>${lines(4)}</div>
+ <div class="card"><h3>What I want to celebrate</h3>${lines(4)}</div><div class="card"><h3>What I can leave behind</h3>${lines(4)}</div></div>
+ <div class="card tint" style="margin-top:9px"><h3>What I'll carry into 2028</h3>${lines(3)}</div>`));
+ out.push(page('', '',4,`<div class="cover back-cover">
+ <div class="cover-art">${art(4,'sprig')}</div><div class="back-title">Make room<br>for what matters.</div>
+ <p class="back-note">One week at a time. One meaningful thing at a time.</p><div class="ornament"></div>
+ <div class="kicker">THE WEEKLY BLOCK PLANNER · 2027</div></div>`,'back-cover'));
+ document.getElementById('pages').innerHTML=out.join('');
+ document.title='The Weekly Block Planner 2027';
+}
+document.getElementById('refresh').addEventListener('click',make);
+document.getElementById('paper').addEventListener('change',make);
+['q1','q2','q3','q4'].forEach(id=>document.getElementById(id).addEventListener('change',make));
+make();
+</script>
+</body>
+</html>
