@@ -2,21 +2,26 @@
 
 A printable, thoughtfully designed weekly planner built around one simple idea: **make room for what matters**.
 
-The planner is designed to help people choose one meaningful priority, give it space in the week, and reflect without turning planning into another source of pressure.
+The planner helps people choose one meaningful priority, give it space in the week, and reflect without turning planning into another source of pressure.
 
-## Project highlights
+**Now published:** [Get The Weekly Block Planner 2027 on Gumroad](https://alphabibz.gumroad.com/l/weekly-block-planner-2027)  
+**Price:** US$9  
+**Included formats:** A4 and US Letter PDF
 
+## Product highlights
+
+- 79 printable pages
 - A 52-week planning structure for 2027
 - A weekly **One Thing** prompt to help identify the week's meaningful priority
 - Space to define what "done" looks like
 - A seven-day planning grid
 - A guided 45-minute focus block
 - A short weekly reflection
-- Monthly intention-setting pages
+- 12 monthly intention-setting pages
 - Quarterly chapter pages and review prompts
 - Annual setup, year-at-a-glance and year-end reflection
 - Four seasonal colour directions: sage, dusty rose, warm ochre and dusty blue
-- A4 and US Letter page-size options in the HTML generator
+- Both A4 and US Letter PDF files included with one purchase
 
 ## The planning approach
 
@@ -33,26 +38,23 @@ The intention is to support realistic planning and flexible follow-through, rath
 
 The visual direction is minimalist, warm and gently expressive. It uses editorial-style serif headings, soft seasonal colour, botanical line artwork, subtle borders and warm off-white writing areas. The layout aims to balance visual character with enough room to write.
 
-## Running the planner
+## Running the planner generator
 
-The planner generator is included in this repository as [`planner-generator.html`](planner-generator.html). Download it and open it locally in a modern browser:
-2. Choose A4 or US Letter.
-3. Adjust the seasonal page colours if desired.
-4. Select **Print / Save PDF**.
-5. In the print dialog, choose Save as PDF, portrait orientation, 100% scale, and disable browser headers and footers.
+The browser-based planner generator is included in this repository as [`planner-generator.html`](planner-generator.html). Download it and open it locally in a modern browser.
+
+1. Choose A4 or US Letter.
+2. Adjust the seasonal page colours if desired.
+3. Select **Print / Save PDF**.
+4. In the print dialog, choose Save as PDF, portrait orientation, 100% scale, and disable browser headers and footers.
 
 No server, database or build process is required.
 
-## Project status
+## Product status
 
-The repository now includes the standalone HTML generator and its 79-page planner layout. This is an independent digital-product design project. The page layouts and browser-based generator are being refined before the exported PDF is treated as print-ready. Final A4 and US Letter exports still need a complete visual check for page breaks, spacing and print output.
+The 2027 planner is complete and published as a digital download on Gumroad. The live listing includes both A4 and US Letter PDFs. A test purchase has been completed successfully and the download process has been checked.
 
-## Planned repository contents
+The repository documents the planner project and retains the browser-based generator. The Gumroad listing is the place to purchase the finished printable product.
 
-- `planner-generator.html` — standalone browser-based planner generator
-- `README.md` — project overview and usage notes
-- `previews/` — selected page previews once final exports have been checked
+## License and usage
 
-## License
-
-A license has not yet been selected. Until one is added, all rights are reserved by the project author. Please don't redistribute or reuse the design without permission.
+The planner is offered for personal use only. Please don't redistribute, resell, share the files, or reproduce the design commercially without permission from the project author.
